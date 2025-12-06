@@ -8,49 +8,24 @@ A simple graphical utility to manually control the cooling fan on Lenovo ThinkPa
 > The "Auto" mode is the safest default managed by the usage BIOS/Firmware.
 
 ## Requirements
-- Linux (Mint/Ubuntu/Debian recommended)
-- `python3`
-- `python3-tk`
-- Root privileges (`sudo`) to write to `/proc/acpi/ibm/fan`
+* Linux (Mint/Ubuntu/Debian recommended)
+* `python3`
+* `python3-tk`
+* Root privileges (`sudo`) to write to `/proc/acpi/ibm/fan`
 
 ## Installation
-1. Open a terminal in this directory.
+1. Open a terminal in the directory where you downloaded this project.
 2. Run the install script with sudo:
-   ```bash
-   sudo ./install.sh
-   ```
+   ```bash
+   sudo ./install.sh
+   ```
 
 ## Usage
 ### From Application Menu
 Search for **ThinkPad Fan Control** in your menu and launch it. A terminal window will open asking for your password (since it requires `sudo`).
 
 ### From Terminal
-Run the python script directly with sudo:
+Run the python script directly with sudo from the project's root directory:
 ```bash
-cd /home/nafis/Nafis/Codes/Softwares/ThinkPadFanControl/
+# Ensure you navigate to the directory containing 'fan_control.py'
 sudo python3 fan_control.py
-```
-
-## Features
-- **Professional Dashboard**: Clean, industrial design matching the ThinkPad aesthetic.
-- **Visuals**:
-    - **RPM Monitor**: Big, clear typography.
-    - **Temp Graph**: Historical temperature trend with gridlines.
-- **Controls**:
-    - **Auto (BIOS)**: Default system cooling.
-    - **Max Turbo**: Hardware-limit fan speed.
-    - **Levels 0-7**: Precise manual control tables.
-## Compatibility
-- **Supported Devices**: Most Lenovo ThinkPad models (T-Series, X-Series, P-Series, L-Series) running Linux.
-- **Requirements**:
-    - Kernel module `thinkpad_acpi` must be loaded.
-    - Kernel parameter `fan_control=1` must be enabled (the installer handles this setup).
-
-## Safety
-- Auto-restores safe defaults on exit.
-
-## License
-This project is open source. Feel free to modify and distribute.
-
-## Disclaimer
-This software controls hardware components. The author is not responsible for any damage caused by overheating or misuse. Use at your own risk.
