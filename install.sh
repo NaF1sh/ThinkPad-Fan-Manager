@@ -11,6 +11,17 @@ chmod +x /home/nafis/Nafis/Codes/Softwares/ThinkPadFanControl/fan_control.py
 # Create a Desktop Entry
 echo "Creating Desktop Shortcut..."
 
+# Compatibility Fix: Ensure fan_control is enabled in kernel
+echo "Configuring Kernel Module..."
+if [ ! -f /etc/modprobe.d/thinkpad_acpi.conf ]; then
+    echo "options thinkpad_acpi fan_control=1" > /etc/modprobe.d/thinkpad_acpi.conf
+    echo "Created /etc/modprobe.d/thinkpad_acpi.conf"
+    # Try to reload module if possible (risky so we just warn to reboot)
+    echo "NOTE: You may need to REBOOT for fan control to take effect on a new system!"
+else
+    echo "Kernel config already exists."
+fi
+
 DESKTOP_FILE="/usr/share/applications/thinkpad-fan-control.desktop"
 
 cat <<EOF > $DESKTOP_FILE

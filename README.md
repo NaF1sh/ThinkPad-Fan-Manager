@@ -40,7 +40,14 @@ sudo python3 fan_control.py
     - **Auto (BIOS)**: Default system cooling.
     - **Max Turbo**: Hardware-limit fan speed.
     - **Levels 0-7**: Precise manual control tables.
-- **Safety**: Auto-restores safe defaults on exit.
+## Compatibility
+- **Supported Devices**: Most Lenovo ThinkPad models (T-Series, X-Series, P-Series, L-Series) running Linux.
+- **Requirements**:
+    - Kernel module `thinkpad_acpi` must be loaded.
+    - Kernel parameter `fan_control=1` must be enabled (the installer handles this setup).
+
+## Safety
+- Auto-restores safe defaults on exit.
 
 ## License
 This project is open source. Feel free to modify and distribute.
